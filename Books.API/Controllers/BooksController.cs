@@ -4,10 +4,12 @@ using Microsoft.EntityFrameworkCore;
 using MediatR;
 using CORE.Models;
 using APP.Features.Books;
+using Microsoft.AspNetCore.Authorization;
 
 //Generated from Custom Microservices Template.
 namespace Books.API.Controllers
 {
+    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class BooksController : ControllerBase
@@ -74,6 +76,7 @@ namespace Books.API.Controllers
 
 		// POST: api/Books
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Post(BookAddRequest request)
         {
             try
@@ -106,6 +109,7 @@ namespace Books.API.Controllers
 
         // PUT: api/Books
         [HttpPut]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Put(BookUpdateRequest request)
         {
             try
@@ -138,6 +142,7 @@ namespace Books.API.Controllers
 
         // DELETE: api/Books/5
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int id)
         {
             try

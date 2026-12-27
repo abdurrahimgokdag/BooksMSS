@@ -4,10 +4,12 @@ using Microsoft.EntityFrameworkCore;
 using MediatR;
 using CORE.Models;
 using APP.Features.Genres;
+using Microsoft.AspNetCore.Authorization;
 
 //Generated from Custom Microservices Template.
 namespace Books.API.Controllers
 {
+    [Authorize(Roles = "Admin")]
     [Route("api/[controller]")]
     [ApiController]
     public class GenresController : ControllerBase

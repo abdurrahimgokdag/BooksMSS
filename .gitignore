@@ -493,3 +493,7 @@ $RECYCLE.BIN/
 ._*
 
 !Books.APP/
+
+!Users.APP/
+*.db-shm
+*.db-wal

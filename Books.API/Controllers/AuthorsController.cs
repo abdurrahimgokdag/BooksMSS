@@ -4,10 +4,12 @@ using Microsoft.EntityFrameworkCore;
 using MediatR;
 using CORE.Models;
 using APP.Features.Authors;
+using Microsoft.AspNetCore.Authorization;
 
 //Generated from Custom Microservices Template.
 namespace Books.API.Controllers
 {
+    [Authorize(Roles = "Admin")]
     [Route("api/[controller]")]
     [ApiController]
     public class AuthorsController : ControllerBase
@@ -24,6 +26,7 @@ namespace Books.API.Controllers
 
         // GET: api/Authors
         [HttpGet]
+        [AllowAnonymous]
         public async Task<IActionResult> Get()
         {
             try
