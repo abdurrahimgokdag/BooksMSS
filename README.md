@@ -1,5 +1,3 @@
-cd ~/RiderProjects/BooksMSS
-cat > README.md <<'EOF'
 # BooksMSS
 
 CTIS 465 Microservices Project - Books domain (Book, Author, Genre, BookGenre)
